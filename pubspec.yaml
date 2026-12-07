@@ -1,0 +1,48 @@
+name: flutter_application_1
+description: "Практическая работа №8 — слой данных: Drift, Repository, DI (GetIt)."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # пакет BLoC (ПР №7) — управление состоянием основного экрана
+  flutter_bloc: ^9.1.1
+  # ===== Слой данных (ПР №8) =====
+  # drift — обёртка над SQLite: таблицы описываются на Dart,
+  # модели и запросы генерируются кодогенератором
+  drift: ^2.35.0
+  # drift_flutter — функция driftDatabase(): открывает БД на устройстве
+  drift_flutter: ^0.3.1
+  # path_provider — пути к системным папкам (использует drift_flutter)
+  path_provider: ^2.1.6
+  # ===== DI (ПР №8) =====
+  # get_it — сервис-локатор (DI-контейнер), injectable — кодогенератор
+  # поверх GetIt: регистрирует зависимости по аннотациям
+  get_it: ^9.3.0
+  injectable: ^3.0.0
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  # ===== Генераторы кода (ПР №8) =====
+  # запуск: dart run build_runner build --delete-conflicting-outputs
+  # drift_dev генерирует gpu_database.g.dart (модели и запросы из таблицы),
+  # injectable_generator генерирует di.config.dart (регистрации в GetIt)
+  drift_dev: ^2.35.0
+  injectable_generator: ^3.1.3
+  build_runner: ^2.16.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+  fonts:
+    - family: RussoOne
+      fonts:
+        - asset: assets/fonts/RussoOne-Regular.ttf
